@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TableSnap Exporter</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <div class="title-row">
+      <h1>TableSnap</h1>
+      <span id="plan-badge" class="badge free">FREE (15 rows)</span>
+    </div>
+    <p id="status-text" class="subtitle">Scanning page for HTML tables...</p>
+  </header>
+
+  <main>
+    <div id="table-controls" class="hidden">
+      <label for="table-select">Select Table:</label>
+      <select id="table-select"></select>
+
+      <div id="table-meta" class="meta-box"></div>
+
+      <div class="button-group">
+        <button id="export-csv-btn" class="btn primary">Download CSV</button>
+        <button id="export-json-btn" class="btn secondary">
+          Download JSON <span id="json-lock">🔒</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="empty-state" class="hidden">
+      <p>No HTML <code>&lt;table&gt;</code> elements found on this page.</p>
+    </div>
+  </main>
+
+  <section id="license-section">
+    <div id="upgrade-box">
+      <p class="upgrade-copy">
+        <strong>Unlock Pro:</strong> Unlimited rows + JSON export.
+        <a id="buy-link" href="https://gumroad.com" target="_blank" rel="noopener noreferrer">Get License Key →</a>
+      </p>
+      <div class="license-input-row">
+        <input type="text" id="license-input" placeholder="Enter license key..." />
+        <button id="activate-btn" class="btn small">Activate</button>
+      </div>
+      <p id="license-msg" class="msg"></p>
+    </div>
+
+    <div id="pro-active-box" class="hidden">
+      <p class="pro-copy">✅ Pro License Active — Unlimited CSV & JSON enabled.</p>
+      <button id="deactivate-btn" class="link-btn">Remove License</button>
+    </div>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>
